@@ -1,70 +1,29 @@
 package com.smoshi.ws.dto;
 
-/**
- * Unified message DTO for all WebSocket event types.
- *
- * type values:
- *   JOIN    – user joined the channel
- *   LEAVE   – user left the channel
- *   CHAT    – plain text message
- *   IMAGE   – fully assembled image (data URL in mediaUrl)
- *   VIDEO   – fully assembled video (data URL in mediaUrl)
- *   FILE    – document/PDF/Word/etc. (data URL in mediaUrl)
- *   CHUNK   – one slice of a large file being transferred in pieces
- *   EDIT    – sender wants to update a previously sent message
- *   DELETE  – sender wants to remove a previously sent message
- */
+
 public class Message {
 
-    // ── Core fields ──────────────────────────────────────────────────────────
     private String content;
     private String sender;
     private String senderAvatar;
-
-    /** See type values above. */
     private String type;
-
-    /** Server-stamped send time (HH:mm, 24-hour). */
     private String timestamp;
-
-    // ── Media / file fields (IMAGE, VIDEO, FILE, reassembled CHUNK) ──────────
-    /** Fully assembled data URL (base64). Populated after chunk reassembly. */
     private String mediaUrl;
-
-    /** "image" | "video" | "file" — distinguishes reassembly target. */
     private String mediaType;
-
-    /** Original filename, e.g. "report.pdf". */
     private String fileName;
-
-    /** Human-readable size string, e.g. "1.4 MB". */
     private String fileSize;
 
-    // ── Chunk fields (type = CHUNK only) ─────────────────────────────────────
-    /** Shared identifier for all chunks belonging to the same file. */
     private String  chunkId;
-
-    /** 0-based position of this chunk. */
     private Integer chunkIndex;
 
-    /** Total number of chunks for this file. */
     private Integer chunkTotal;
 
-    /** The base64 slice for this chunk. */
     private String  data;
 
-    // ── Edit / Delete fields (type = EDIT | DELETE only) ─────────────────────
-    /**
-     * Client-side message identifier used to target a specific message
-     * for edit or delete.  The server echoes it back so every subscriber
-     * knows which message to update.
-     */
     private String msgId;
 
-    // ── Constructors ─────────────────────────────────────────────────────────
     public Message() {}
 
-    // ── Getters & Setters ────────────────────────────────────────────────────
     public String  getContent()                         { return content; }
     public void    setContent(String content)           { this.content = content; }
 
